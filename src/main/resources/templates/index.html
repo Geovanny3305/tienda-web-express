@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tienda Web Express</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header>
+    <h1>🛒 Tienda Web Express</h1>
+</header>
+
+<section class="banner">
+    <h2>Compra fácil desde casa</h2>
+</section>
+
+<h2>Productos</h2>
+
+<select id="filtroCategoria">
+    <option value="todos">Todos</option>
+    <option value="Granos">Granos</option>
+    <option value="Bebidas">Bebidas</option>
+    <option value="Cocina">Cocina</option>
+</select>
+
+<p>
+    Productos agregados:
+    <span id="contador">0</span>
+</p>
+
+<div class="contenedor">
+
+    <div class="card producto"
+         th:each="producto : ${productos}"
+         th:attr="data-categoria=${producto.categoria}">
+
+        <img th:src="@{'/img/' + ${producto.imagen}}">
+
+        <h3 th:text="${producto.nombre}"></h3>
+
+        <p th:text="${producto.categoria}"></p>
+
+        <p th:text="'C$ ' + ${producto.precio}"></p>
+
+        <a th:href="@{'/detalle/' + ${producto.id}}">
+            Ver detalle
+        </a>
+
+        <br><br>
+
+        <button onclick="agregarProducto()">
+            Agregar
+        </button>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>

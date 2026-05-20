@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1 th:text="${producto.nombre}"></h1>
+
+<img th:src="@{'/img/' + ${producto.imagen}}" width="300">
+
+<p th:text="${producto.descripcion}"></p>
+
+<h2 th:text="'C$ ' + ${producto.precio}"></h2>
+
+<button onclick="alert('Producto agregado')">
+    Agregar al carrito
+</button>
+
+</body>
+</html>
